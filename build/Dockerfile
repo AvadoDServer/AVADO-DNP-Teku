@@ -88,12 +88,12 @@ COPY monitor/settings/defaultsettings.json /opt/teku
 RUN chmod a+x /opt/teku/startTeku.sh /opt/teku/reload-certs.sh
 COPY supervisord.conf /etc/supervisord.conf
 COPY nginx.conf page-locations.conf https/https.conf.template /etc/nginx/
-COPY https/https-cert.sh /opt/
+COPY https/https-cert.sh entrypoint.sh /opt/
 # The page's own name (from client-config.json) is the only one its https server answers to
 RUN HOST=$(jq -r '.apiUrl | ltrimstr("http://") | rtrimstr(":9999")' /usr/local/wizard/client-config.json) \
     && echo "${HOST}" | grep -Eq '^[a-z0-9-]+\.my\.ava\.do$' \
     && sed -i "s/@HOST@/${HOST}/g" /etc/nginx/https.conf.template \
-    && chmod a+x /opt/https-cert.sh && nginx -t -q
+    && chmod a+x /opt/https-cert.sh /opt/entrypoint.sh && nginx -t -q
 
 # keystore for ssl access to key store api
 EXPOSE 5052
@@ -107,6 +107,6 @@ RUN echo "avadoKeyStorePassword" > /opt/teku/keystorePasswordFile
 
 USER root
 WORKDIR /
-ENTRYPOINT ["supervisord", "--nodaemon", "--configuration", "/etc/supervisord.conf"]
+ENTRYPOINT ["/opt/entrypoint.sh"]
 
 
