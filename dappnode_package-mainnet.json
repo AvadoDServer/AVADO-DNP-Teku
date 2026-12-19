@@ -1,17 +1,28 @@
 {
   "name": "teku.avado.dnp.dappnode.eth",
-  "version": "0.0.78",
-  "upstream": "26.10.0",
+  "version": "0.0.83",
+  "upstream": "26.12.0",
   "title": "Teku",
   "description": "Teku is a Java implementation of the Ethereum 2.0 Beacon Chain.",
   "avatar": "/ipfs/QmRWDGukXyvk4WbJ9dexqE13vSb1jQeTKKFmLnZVq3PT1X",
   "type": "service",
   "autoupdate": true,
   "image": {
-    "volumes": ["data:/data"],
-    "ports": ["9000:9000/udp", "9000:9000", "9001:9001/udp"],
-    "environment": ["EXTRA_OPTS=", "JAVA_OPTS=-Xmx8g", "MODE=syncing"],
-    "restart": "always"
+    "volumes": [
+      "data:/data"
+    ],
+    "ports": [
+      "9000:9000/udp",
+      "9000:9000",
+      "9001:9001/udp"
+    ],
+    "environment": [
+      "EXTRA_OPTS=",
+      "JAVA_OPTS=-Xmx8g",
+      "MODE=syncing"
+    ],
+    "restart": "always",
+    "stop_grace_period": "1m"
   },
   "author": "heeckhau",
   "license": "Apache(c)",
